@@ -765,3 +765,20 @@ For the full step-by-step log, measured disk use and caveats, see the **Setup lo
   ```
 
   Then run `npm run wasm` if `trainworld/sim/` changed.
+
+### Test baseline (2026-12-14, code at `b7dece2`, Rust 1.100.1)
+
+Run from `trainworld/sim`. **No test failed.** Any failure from now on comes from our changes.
+
+| Command | Result | Time |
+|---|---|---|
+| `cargo test --release` | **821 passed, 0 failed, 12 ignored** (unit tests; the 7 other test binaries have 0 tests) | 3 min 54 s, including the build |
+| `cargo test --release --features demand --lib` | **1,058 passed, 0 failed, 44 ignored** | 5 min 04 s, including the build |
+
+**Also from these runs**
+- Each run printed 2 compiler warnings, both harmless "never used" (dead-code) warnings, like the `sketch`/`unsketch` one.
+- The native test builds took `trainworld/sim/target` from 223 MB to 439 MB. D: had 9.5 GB free afterwards.
+
+**Housekeeping**
+- `market-corridors.bin` is now in `.gitignore`.
+- A project `CLAUDE.md` at the repo root holds commands, workflow, rules and gotchas for future sessions.
