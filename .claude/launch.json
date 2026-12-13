@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "trainsworld-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "trainworld/app", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}
